@@ -1,43 +1,27 @@
-# Astro Starter Kit: Minimal
+# cometlake.net
+
+sakimori の個人サイトです。プロフィールと各サービスへのリンクを掲載しています。
+トップページ（`/`）は `/profile` にリダイレクトします。
+
+## 開発
+
+Node.js 22.23.4 以上が必要です。
 
 ```sh
-npm create astro@latest -- --template minimal
+npm ci
+npm run dev -- --background
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+開発サーバーは `npm run astro -- dev status` で状態確認、`npm run astro -- dev logs` でログ確認、`npm run astro -- dev stop` で停止できます。
 
-## 🚀 Project Structure
+`npm run build` で静的サイトを `dist/` に出力します。
 
-Inside of your Astro project, you'll see the following folders and files:
+## 使用ライブラリとライセンス
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+| ライブラリ | 用途 | ライセンス |
+| --- | --- | --- |
+| [Astro](https://astro.build/) | サイトのビルド | [MIT](https://github.com/withastro/astro/blob/main/LICENSE) |
+| [Terminal CSS](https://terminalcss.xyz/) 0.7.4 | サイトのスタイル（CDN） | [MIT](https://github.com/Gioni06/terminal.css/blob/master/LICENSE) |
+| [Simple Icons](https://simpleicons.org/) | プロフィールのリンク用アイコン（CDN） | [CC0 1.0（プロジェクト全体）](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md) |
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Simple Icons の CC0 は、個々のロゴのライセンスや商標の使用許諾を示すものではありません。ロゴごとに適用される条件については、[Simple Icons の免責事項](https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md)を参照してください。

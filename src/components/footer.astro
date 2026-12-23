@@ -1,0 +1,33 @@
+<hr/>
+<footer>
+    <p>© 2026 sakimori All rights reserved.</p>
+</footer>
+
+<style>
+    /* Terminal CSS の個別のマージンを外し、区切り線から下の余白をフッターで揃える。 */
+    hr {
+        margin-block-end: 0;
+    }
+
+    footer {
+        padding-block: 1.25rem;
+        text-align: center;
+    }
+
+    footer p {
+        margin: 0;
+    }
+</style>
+
+<style is:global>
+    body {
+        min-height: 100dvh;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    body > main.container {
+        flex: 1;
+    }
+</style>

@@ -1,0 +1,31 @@
+<header class="site-header">
+    <div class="container">
+        <div class="terminal-nav">
+            <div class="terminal-logo">
+                <div class="logo terminal-prompt">
+                    <a href="/" class="no-style">cometlake.net</a>
+                </div>
+            </div>
+            <nav class="terminal-menu">
+                <ul>
+                    <li><a class="menu-item" href="/profile">Profile</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<style>
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--background-color);
+        border-bottom: 1px solid var(--secondary-color);
+    }
+
+    /* ロゴのカーソルは残し、点滅だけ止める。 */
+    .terminal-logo .terminal-prompt::after {
+        /* animation: none; */
+    }
+</style>

@@ -1,0 +1,16 @@
+---
+import Header from '../components/header.astro';
+import Footer from '../components/footer.astro';
+---
+<Header/>
+    <main class="container">
+        <slot/>
+    </main>
+<Footer/>
+
+<style>
+    /* 縦並びの flex 内でも、本文の長さではなく利用できる横幅を使う。 */
+    main.container {
+        inline-size: 100%;
+    }
+</style>

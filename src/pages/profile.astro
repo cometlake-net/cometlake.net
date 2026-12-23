@@ -1,0 +1,157 @@
+---
+import CommonHead from '../components/common-head.astro';
+import CommonLayout from '../components/common-layout.astro';
+
+import { Image } from 'astro:assets';
+import profileImage from '../assets/profile/profile.jpg';
+
+const linkCategories = [
+    {
+        label: 'sns & community',
+        links: [
+            { label: 'Twitter', href: 'https://x.com/sakimori_net', icon: "https://cdn.simpleicons.org/x" },
+            { label: 'Discord', href: 'https://discord.gg/HF3Gtmev', icon: "https://cdn.simpleicons.org/discord" },
+            { label: 'Steam', href: 'https://steamcommunity.com/profiles/76561199018838135/', icon: "https://cdn.simpleicons.org/steam" },
+            { label: 'VRChat', href: 'https://vrchat.com/home/user/usr_ab529e32-d99e-498b-a3ff-1ee2cfea5ae7', icon: "https://cdn.simpleicons.org/vrchat" },
+        ],
+    },
+    {
+        label: 'dev',
+        links: [
+            { label: 'Github', href: 'https://github.com/cometlake-net', icon: "https://cdn.simpleicons.org/github" },
+        ],
+    },
+    {
+        label: 'other',
+        links: [
+            { label: 'Youtube', href: 'https://www.youtube.com/@cometlake-net', icon: "https://cdn.simpleicons.org/youtube" },
+            { label: 'Spotify', href: 'https://open.spotify.com/user/31723krbz4uukdfbh7fcuflz65ti?si=edd524a87d984384', icon: "https://cdn.simpleicons.org/spotify" },
+        ],
+    },
+];
+---
+<html lang="ja">
+	<head>
+		<CommonHead pageTitle="Profile"/>
+	</head>
+	<body>
+		<CommonLayout>
+            <section class="profile-card" aria-labelledby="profile-name">
+                <Image class="profile-image" src={profileImage} alt="" width={256} />
+                <div class="profile-copy">
+                    <h1 id="profile-name">sakimori</h1>
+                    <p>さきもりです。北のほうで大学生してます。</p>
+                    <p>自宅鯖、単純なアプリ・Botの開発、電子工作など、浅く広くで色々やってます。</p>
+                </div>
+            </section>
+
+            <nav class="profile-links" aria-label="関連リンク">
+                {linkCategories.map((category) => (
+                    <div class="link-category">
+                        <h2>{category.label}</h2>
+                        <ul class="link-grid" role="list">
+                            {category.links.map((link) => (
+                                <li>
+                                    <a href={link.href}>
+                                        <span class="link-icon" style={{ '--link-icon': `url("${link.icon}")` }} aria-hidden="true"></span>
+                                        {link.label}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </nav>
+        </CommonLayout>
+	</body>
+</html>
+
+<style>
+    .profile-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: clamp(1rem, 3vw, 1.5rem);
+        margin-block: 2rem 1.25rem;
+        padding: clamp(1rem, 4vw, 1.75rem);
+        border: 1px solid var(--secondary-color, #727578);
+    }
+
+    .profile-image {
+        display: block;
+        inline-size: clamp(6rem, 16vw, 8rem);
+        block-size: auto;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+    }
+
+    .profile-copy h1 {
+        margin: 0 0 0.5rem;
+        font-size: 1.25rem;
+        line-height: 1.3;
+    }
+
+    .profile-copy p {
+        max-inline-size: 42em;
+        margin: 0;
+        font-weight: 500;
+        line-height: 1.7;
+    }
+
+    .profile-links {
+        display: grid;
+        gap: 1.5rem;
+        margin-block-end: 2rem;
+    }
+
+    .link-category h2 {
+        margin: 0 0 0.5rem;
+    }
+
+    .link-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .link-grid li {
+        margin: 0;
+        padding: 0;
+    }
+
+    .link-grid li::after {
+        content: none;
+    }
+
+    .link-grid a {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--secondary-color, #727578);
+        overflow-wrap: anywhere;
+    }
+
+    /* ロゴをマスクにすると、テーマやホバーで変わるリンク文字色と揃う。 */
+    .link-icon {
+        flex-shrink: 0;
+        inline-size: 1.125rem;
+        block-size: 1.125rem;
+        background-color: currentColor;
+        mask: var(--link-icon) center / contain no-repeat;
+    }
+
+    /* 画像と自己紹介の横並び、カテゴリ内の2列表示を同じ画面幅で切り替える。 */
+    @media (min-width: 48rem) {
+        .profile-card {
+            grid-template-columns: auto minmax(0, 1fr);
+        }
+
+        .link-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+</style>

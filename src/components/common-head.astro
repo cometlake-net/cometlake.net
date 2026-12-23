@@ -1,0 +1,22 @@
+---
+
+const { pageTitle } = Astro.props;
+---
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="generator" content={Astro.generator} />
+<link rel="icon" href="/favicon.ico"/>
+<link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.4/dist/terminal.min.css" />
+<title>{pageTitle == null ? "" : `${pageTitle} | `}cometlake.net</title>
+
+<style is:global>
+    :root {
+        --global-font-size: 16px;
+
+        /* 英数字は Terminal CSS の等幅書体を維持し、日本語は OS のゴシック体にフォールバックする。 */
+        --font-stack: "Menlo", "Monaco", "Lucida Console", "Liberation Mono",
+            "DejaVu Sans Mono", "Bitstream Vera Sans Mono", "Courier New",
+            "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", sans-serif;
+    }
+</style>
